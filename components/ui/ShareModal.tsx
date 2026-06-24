@@ -29,9 +29,9 @@ export default function ShareModal({ isOpen, onClose, title, lang }: ShareModalP
   };
 
   const handleNativeShare = async () => {
-    if (navigator.share) {
+    if (typeof navigator !== "undefined" && "share" in navigator) {
       try {
-        await navigator.share({
+        await (navigator as any).share({
           title: title,
           url: url
         });
@@ -93,7 +93,7 @@ export default function ShareModal({ isOpen, onClose, title, lang }: ShareModalP
           </p>
           
           <div className="w-full flex flex-col gap-3">
-            {typeof navigator !== "undefined" && navigator.share && (
+            {typeof navigator !== "undefined" && "share" in navigator && (
               <button 
                 onClick={handleNativeShare}
                 className="w-full py-3 bg-[#1E5C45] hover:bg-[#143D2E] text-white font-bold rounded-xl transition-colors flex items-center justify-center gap-2"
