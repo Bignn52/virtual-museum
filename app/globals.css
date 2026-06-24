@@ -1,0 +1,403 @@
+
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────── */
+:root {
+  --bg:        #F5F0E8;
+  --bg-alt:    #EDE7D9;
+  --bg-card:   #FFFFFF;
+  --fg:        #2A2118;
+  --fg-muted:  #6B5F50;
+
+  --primary:   #1E5C45;
+  --primary-lt:#2E7D5A;
+  --primary-dk:#143D2E;
+
+  --accent:    #C8983A;
+  --accent-lt: #E0B55A;
+
+  --border:    #DDD5C5;
+  --shadow-sm: 0 2px 8px rgba(30,20,10,.07);
+  --shadow-md: 0 8px 32px rgba(30,20,10,.11);
+  --shadow-lg: 0 20px 60px rgba(30,20,10,.15);
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+
+  --transition: 0.35s cubic-bezier(.25,.8,.25,1);
+}
+
+/* ─── Reset ─────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Sarabun', 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+button, a {
+  touch-action: manipulation;
+}
+
+/* ─── Typography ─────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: 'Sarabun', 'Inter', sans-serif;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--fg);
+}
+
+/* ─── Layout Utils ───────────────────────────────── */
+.container {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+
+section { padding: 96px 0; }
+
+/* ─── Section Heading ────────────────────────────── */
+.section-label {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  color: var(--fg-muted);
+  font-size: 1.05rem;
+  max-width: 580px;
+}
+
+/* ─── Card ───────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ─── Glass Card ─────────────────────────────────── */
+.glass {
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: var(--radius-md);
+}
+
+/* ─── Badge ──────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+}
+
+.badge-primary {
+  background: rgba(30,92,69,.12);
+  color: var(--primary);
+}
+
+.badge-accent {
+  background: rgba(200,152,58,.15);
+  color: #8A6520;
+}
+
+/* ─── Button ─────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(30,92,69,.35);
+}
+
+.btn-primary:hover {
+  background: var(--primary-lt);
+  box-shadow: 0 8px 28px rgba(30,92,69,.45);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-ghost:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ─── Divider ────────────────────────────────────── */
+.divider {
+  width: 48px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 999px;
+  margin: 16px 0 24px;
+}
+
+/* ─── Scrollbar ──────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-alt); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #b8a890; }
+
+/* ─── Selection ──────────────────────────────────── */
+::selection { background: rgba(200,152,58,.25); color: var(--fg); }
+
+/* ─── Hero Buttons ───────────────────────────────── */
+.hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #C8983A;
+  color: #fff;
+  padding: 13px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .95rem;
+  text-decoration: none;
+  box-shadow: 0 4px 24px rgba(200,152,58,.5);
+  transition: all .3s ease;
+  font-family: inherit;
+}
+.hero-btn-primary:hover {
+  background: #E0B55A;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(200,152,58,.6);
+}
+
+.hero-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: 13px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: .95rem;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,.25);
+  transition: all .3s ease;
+  font-family: inherit;
+}
+.hero-btn-ghost:hover {
+  background: rgba(255,255,255,.2);
+}
+
+/* ─── Gallery Card Hover ─────────────────────────── */
+.gallery-card:hover .preview-frame {
+  opacity: 1 !important;
+}
+
+.gallery-card:hover .preview-area {
+  background: linear-gradient(145deg, #eae5dc 0%, #ddd5c6 100%) !important;
+}
+
+/* ─── Gallery Card Animation ─────────────────────── */
+@keyframes galleryFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gallery-animate {
+  animation: galleryFadeIn 0.45s ease both;
+}
+
+/* ─── Performance ────────────────────────────────── */
+.gallery-card {
+  contain: layout style paint;
+}
+
+/* ─── Mobile Responsive ──────────────────────────── */
+@media (max-width: 768px) {
+  section { padding: 48px 0; }
+
+  .container { width: 95%; }
+
+  .section-title {
+    font-size: 1.4rem;
+  }
+
+  .section-sub {
+    font-size: .9rem;
+  }
+
+  /* Hero buttons stack */
+  .hero-btn-primary,
+  .hero-btn-ghost {
+    padding: 12px 24px;
+    font-size: .88rem;
+    width: 100%;
+    justify-content: center;
+    max-width: 280px;
+  }
+
+  /* Artifact detail page — single column on mobile, viewer on top */
+  .artifact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .viewer-panel {
+    position: relative !important;
+    top: auto !important;
+    border-radius: var(--radius-md) !important;
+  }
+
+  /* Make viewer taller on mobile for better 3D experience */
+  .viewer-canvas {
+    height: 70vw !important;
+    min-height: 300px !important;
+    max-height: 420px !important;
+  }
+
+  /* Gallery grid: 2 columns on tablet */
+  #gallery [style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  /* Smaller gallery card preview on mobile */
+  .preview-area {
+    height: 180px !important;
+  }
+
+  /* Horizontal scroll for gallery filters */
+  .gallery-filters-container {
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 16px !important;
+    margin-right: -5vw;
+    padding-right: 5vw;
+  }
+  .gallery-filters-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Disable card hover on touch */
+  .card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Hide 3D preview label on mobile for cleaner look */
+  .gallery-card .preview-area > div:last-child {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  section { padding: 36px 0; }
+
+  .container { width: 96%; }
+
+  .section-title {
+    font-size: 1.25rem;
+  }
+
+  /* Gallery grid: 2 columns on small phones */
+  #gallery [style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .preview-area {
+    height: 200px !important;
+  }
+
+  /* Make viewer even taller on small phones */
+  .viewer-canvas {
+    height: 80vw !important;
+    min-height: 280px !important;
+    max-height: 380px !important;
+  }
+}
+
+/* ─── Touch-friendly: disable hover effects on touch devices ─── */
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .gallery-card:hover .preview-frame {
+    opacity: 0 !important;
+  }
+
+  .gallery-card:hover .preview-area {
+    background: linear-gradient(145deg, #f0ebe3 0%, #e5ddd0 100%) !important;
+  }
+}
+
+/* ─── Navbar Responsive ──────────────────────────── */
+@media (max-width: 768px) {
+  .navbar-desktop-menu { display: none !important; }
+  .navbar-mobile-toggle { display: flex !important; }
+}
+@media (min-width: 769px) {
+  .navbar-mobile-toggle { display: none !important; }
+}
