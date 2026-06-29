@@ -26,10 +26,39 @@ export default function Hero() {
             background: "linear-gradient(to bottom, rgba(30, 25, 20, 0.5) 0%, rgba(40, 30, 25, 0.3) 60%, #F5F0E8 100%)",
           }}
         />
+        
+        {/* Floating Particles for Dynamic Vibe */}
+        <div style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              animate={{
+                y: [0, -30, 0],
+                x: [0, (i % 2 === 0 ? 20 : -20), 0],
+                opacity: [0.1, 0.4, 0.1],
+              }}
+              transition={{
+                duration: 4 + i * 1.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              style={{
+                position: "absolute",
+                width: `${4 + i * 2}px`,
+                height: `${4 + i * 2}px`,
+                borderRadius: "50%",
+                background: "#EED180",
+                top: `${15 + i * 15}%`,
+                left: `${10 + (i * 25) % 80}%`,
+                filter: "blur(2px)",
+              }}
+            />
+          ))}
+        </div>
       </div>
 
       {/* Content */}
-      <div className="relative z-10 mx-auto w-full max-w-4xl px-6 text-center text-white"
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-6 text-center text-white flex flex-col items-center justify-center"
         style={{ paddingTop: "clamp(120px, 16vh, 160px)", paddingBottom: "clamp(80px, 14vh, 120px)" }}
       >
 
@@ -38,13 +67,13 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
           style={{
-            fontSize: "clamp(1.8rem, 5.5vw, 4rem)",
+            fontSize: "clamp(2rem, 6vw, 4.5rem)",
             fontWeight: 800,
-            lineHeight: 1.2,
-            marginBottom: "1.2rem",
-            letterSpacing: "-.01em",
+            lineHeight: 1.15,
+            marginBottom: "1.5rem",
+            letterSpacing: "-.02em",
             color: "#ffffff",
-            textShadow: "0px 4px 20px rgba(0, 0, 0, 0.8), 0px 2px 4px rgba(0, 0, 0, 0.5)",
+            textShadow: "0px 4px 24px rgba(0, 0, 0, 0.9), 0px 2px 4px rgba(0, 0, 0, 0.6)",
           }}
         >
           พิพิธภัณฑ์
@@ -61,8 +90,9 @@ export default function Hero() {
             margin: "0 auto 2rem",
             fontSize: "clamp(.88rem, 2.2vw, 1.05rem)",
             color: "#ffffff",
-            textShadow: "0px 2px 10px rgba(0, 0, 0, 0.8)",
+            textShadow: "0px 2px 12px rgba(0, 0, 0, 0.95), 0px 1px 3px rgba(0, 0, 0, 0.8)",
             lineHeight: 1.9,
+            fontWeight: 500,
           }}
         >
           สัมผัสโบราณวัตถุและมรดกทางวัฒนธรรมของชุมชนบ้านท่าวัด
@@ -81,9 +111,9 @@ export default function Hero() {
             gap: "16px",
           }}
         >
-          <a href="#gallery" className="hero-btn-primary" style={{ touchAction: "manipulation", fontWeight: 800 }}>
+          <a href="#gallery" className="hero-btn-primary group" style={{ touchAction: "manipulation", fontWeight: 800 }}>
             สำรวจโบราณวัตถุ
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: "4px" }}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="ml-1 transition-transform group-hover:translate-x-1">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>

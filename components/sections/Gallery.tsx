@@ -84,6 +84,7 @@ function GalleryContent() {
   
   // Sync language toggle with active category tab
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setActive(lang === "th" ? ALL : ALL_EN);
   }, [lang]);
 

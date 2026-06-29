@@ -16,6 +16,7 @@ export default function ShareModal({ isOpen, onClose, title, lang }: ShareModalP
 
   useEffect(() => {
     if (typeof window !== "undefined") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setUrl(window.location.href);
     }
   }, [isOpen]);
@@ -31,6 +32,7 @@ export default function ShareModal({ isOpen, onClose, title, lang }: ShareModalP
   const handleNativeShare = async () => {
     if (typeof navigator !== "undefined" && "share" in navigator) {
       try {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         await (navigator as any).share({
           title: title,
           url: url

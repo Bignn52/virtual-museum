@@ -16,12 +16,9 @@ export default function MuseumHistory() {
         </div>
 
         <div
+          className="card glass"
           style={{
-            background: "var(--bg-card)",
-            border: "1px solid var(--border)",
-            borderRadius: "var(--radius-lg)",
             padding: "clamp(20px, 5vw, 48px) clamp(16px, 5vw, 52px)",
-            boxShadow: "var(--shadow-md)",
             position: "relative",
             overflow: "hidden",
           }}

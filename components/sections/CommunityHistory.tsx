@@ -21,12 +21,10 @@ export default function CommunityHistory() {
         </div>
 
         <div
+          className="card glass"
           style={{
-            background: "var(--bg-card)",
-            border: "1px solid var(--border)",
-            borderRadius: "var(--radius-lg)",
             padding: "clamp(20px, 5vw, 48px) clamp(16px, 5vw, 52px)",
-            boxShadow: "var(--shadow-md)",
+            position: "relative",
           }}
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
@@ -63,11 +61,11 @@ export default function CommunityHistory() {
 
             {/* Map Image side */}
             <div className="flex flex-col gap-4 items-center justify-center">
-              <div className="w-full aspect-square rounded-2xl overflow-hidden bg-amber-50 shadow-inner relative flex items-center justify-center border border-amber-100">
+              <div className="w-full aspect-square rounded-2xl overflow-hidden bg-amber-50 shadow-inner relative flex items-center justify-center border border-amber-100 group">
                 <img 
                   src="/images/map.jpg" 
                   alt="แผนที่ชุมชนบ้านท่าวัด" 
-                  className="object-contain w-full h-full absolute inset-0"
+                  className="object-contain w-full h-full absolute inset-0 transition-transform duration-500 group-hover:scale-105"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                     e.currentTarget.parentElement!.innerHTML = '<div class="flex flex-col items-center justify-center text-amber-800/50 gap-4"><svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg><span class="font-medium">รอใส่รูปภาพแผนที่ (map.jpg)</span></div>';

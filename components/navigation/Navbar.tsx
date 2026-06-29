@@ -118,6 +118,35 @@ export default function Navbar() {
               </Link>
             ))}
             
+            <a 
+              href="https://drive.google.com/file/d/1HaJjR3-DR2SmMzWX6qauv2QwgZD-aVzQ/view?usp=drivesdk" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              style={{
+                marginLeft: "8px",
+                padding: "8px 16px",
+                borderRadius: "16px",
+                fontSize: "0.85rem",
+                fontWeight: 700,
+                color: "#fff",
+                background: "var(--accent)",
+                textDecoration: "none",
+                display: "flex",
+                alignItems: "center",
+                gap: "6px",
+                transition: "all 0.2s",
+                boxShadow: "0 2px 10px rgba(200,152,58,.4)"
+              }}
+              className="hover:bg-amber-500 hover:scale-105"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              {lang === "th" ? "โหลดแอป AR" : "AR App"}
+            </a>
+
             <button 
               onClick={toggleLang}
               style={{
@@ -225,6 +254,35 @@ export default function Navbar() {
             </div>
 
             <div style={{ marginTop: "auto", textAlign: "center", paddingBottom: "20px" }}>
+              <a 
+                href="https://drive.google.com/file/d/1HaJjR3-DR2SmMzWX6qauv2QwgZD-aVzQ/view?usp=drivesdk" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "8px",
+                  padding: "12px 24px",
+                  borderRadius: "20px",
+                  fontSize: "1rem",
+                  fontWeight: 700,
+                  color: "#fff",
+                  background: "var(--accent)",
+                  textDecoration: "none",
+                  marginBottom: "12px",
+                  width: "100%",
+                  boxShadow: "0 4px 12px rgba(200,152,58,.3)"
+                }}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                {lang === "th" ? "ดาวน์โหลดแอป AR" : "Download AR App"}
+              </a>
+
               <button 
                 onClick={toggleLang}
                 style={{

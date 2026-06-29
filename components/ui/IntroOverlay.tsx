@@ -6,6 +6,11 @@ import { motion, AnimatePresence } from "framer-motion";
 export default function IntroOverlay() {
   const [show, setShow] = useState(false);
 
+  const closeIntro = () => {
+    setShow(false);
+    sessionStorage.setItem("hasSeenIntro", "true");
+  };
+
   useEffect(() => {
     // Check if user has already seen the intro in this session
     const hasSeenIntro = sessionStorage.getItem("hasSeenIntro");
@@ -17,12 +22,8 @@ export default function IntroOverlay() {
       }, 5000);
       return () => clearTimeout(timer);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const closeIntro = () => {
-    setShow(false);
-    sessionStorage.setItem("hasSeenIntro", "true");
-  };
 
   return (
     <AnimatePresence>

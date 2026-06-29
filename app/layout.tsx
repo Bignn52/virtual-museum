@@ -3,11 +3,11 @@ import "./globals.css";
 import Navbar from "@/components/navigation/Navbar";
 
 export const metadata: Metadata = {
-  title: "Virtual Museum — พิพิธภัณฑ์วัดกลางศรีเชียงใหม่",
+  title: "พิพิธภัณฑ์วัดกลางศรีเชียงใหม่ ชุมชนบ้านท่าวัด",
   description:
     "สำรวจโบราณวัตถุและวัฒนธรรมชุมชนบ้านท่าวัด จังหวัดสกลนคร ผ่านโมเดล 3D เสมือนจริง",
   openGraph: {
-    title: "Virtual Museum — พิพิธภัณฑ์วัดกลางศรีเชียงใหม่",
+    title: "พิพิธภัณฑ์วัดกลางศรีเชียงใหม่ ชุมชนบ้านท่าวัด",
     description:
       "สัมผัสกลิ่นอายอารยธรรม ผ่านเรื่องราวความเชื่อและวิถีชีวิตที่ตกทอดมานับร้อยปี",
     type: "website",

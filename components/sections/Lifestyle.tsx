@@ -20,12 +20,9 @@ export default function Lifestyle() {
         </div>
 
         <div
+          className="card glass"
           style={{
-            background: "var(--bg-card)",
-            border: "1px solid var(--border)",
-            borderRadius: "var(--radius-lg)",
             padding: "clamp(20px, 5vw, 48px) clamp(16px, 5vw, 52px)",
-            boxShadow: "var(--shadow-md)",
           }}
         >
           <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -33,11 +30,11 @@ export default function Lifestyle() {
               ผู้คนในชุมชนมีความผูกพันธ์กับหนองหารและศาสนา ประชาชนส่วนใหญ่นับถือศาสนาพุทธ แต่ในขณะเดียวกันก็ยังนับถือผีเรียกว่า <strong>&quot;ผีปู่ตา&quot;</strong> ซึ่งดูแลรักษาไร่นา โดยมีการทำพิธีบูชา มีการสืบทอดประเพณีฮีตสิบสองคลองสิบสี่
             </p>
 
-            <div className="my-6 rounded-2xl overflow-hidden shadow-lg relative h-[300px] md:h-[400px] w-full">
+            <div className="my-6 rounded-2xl overflow-hidden shadow-lg relative h-[300px] md:h-[400px] w-full group">
               <img 
                 src="/images/boat.jpg" 
                 alt="เรือนางคำไหล" 
-                className="object-cover w-full h-full"
+                className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
                   e.currentTarget.parentElement!.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gray-100 text-gray-500 font-medium">รอใส่รูปภาพเรือ (boat.jpg)</div>';

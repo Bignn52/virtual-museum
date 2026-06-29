@@ -69,7 +69,7 @@ export default function Footer() {
           gap: "12px",
         }}>
           <span style={{ fontSize: ".8rem", color: "rgba(255,255,255,.35)" }}>
-            © 2026 มหาวิทยาลัยราชภัฏสกลนคร · All rights reserved
+            ทีมท่าวัดใต้ สาขาวิชาคอมพิวเตอร์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏสกลนคร โทรศัพท์ 042-970021
           </span>
           <span style={{ fontSize: ".8rem", color: "rgba(255,255,255,.3)" }}>
             Virtual Museum v1.0

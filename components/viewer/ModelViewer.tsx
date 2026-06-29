@@ -47,6 +47,7 @@ function LoadingOverlay() {
       const timer = setTimeout(() => setIsVisible(false), 300);
       return () => clearTimeout(timer);
     } else {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsVisible(true);
     }
   }, [active, progress]);
